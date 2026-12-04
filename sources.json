@@ -31,12 +31,12 @@
   },
   "server": {
     "x86_64-linux": {
-      "version": "0.1.2-1",
-      "hash": "sha256-5KUtvIUm32K0xD1BK26UChFREJtGLJcr3zGuVpb/zqU="
+      "version": "0.1.3-1",
+      "hash": "sha256-501UDFqL14WuEsV24MIre70ei7NcvV5M4iqyGw+DRPE="
     },
     "aarch64-linux": {
-      "version": "0.1.2-1",
-      "hash": "sha256-zxhG8j4Iom0C5nwEyPZYsIGZm/GUDlU3BKkFj0wOFg4="
+      "version": "0.1.3-1",
+      "hash": "sha256-lg0ZpMc+fTd2vLAOc3NvVgfxw0ve/mA1GMDJq14EnJM="
     }
   }
 }
