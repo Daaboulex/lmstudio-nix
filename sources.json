@@ -21,22 +21,22 @@
   },
   "bionic": {
     "x86_64-linux": {
-      "version": "1.2.5-3",
-      "hash": "sha256-j7LaifFG+nmunaE6C0ahrZjDXT3hwADEAQilbG99Jis="
+      "version": "1.2.6-2",
+      "hash": "sha256-D5iUVftwZMm8zLXuOYo6/0pffkJHPksRMdTILcFMwfQ="
     },
     "aarch64-linux": {
-      "version": "1.2.5-3",
-      "hash": "sha256-FoNla+UfcDu3dX8C72xcXtH4zX033zvR2yPXMMQb6DA="
+      "version": "1.2.6-2",
+      "hash": "sha256-JNk2HDAh2+Ot1AA74hyJ2veTjh0y9OQildZH/2A1m7o="
     }
   },
   "server": {
     "x86_64-linux": {
-      "version": "0.1.4-1",
-      "hash": "sha256-3nE7Z/y0IS4515Mg+2XtH6hTIjcOEpWsVepiRufG6ug="
+      "version": "0.1.5-1",
+      "hash": "sha256-tPDx3VhQuih81+67rh36Wa0nCoUi5W/iGlBysCM1JvA="
     },
     "aarch64-linux": {
-      "version": "0.1.4-1",
-      "hash": "sha256-Q+NzSR4FY1onq20OPaxNhGLuIvsHTzzulo7QJ35dPiY="
+      "version": "0.1.5-1",
+      "hash": "sha256-1KVOqhZLqQYJ5Rk1zDwy/hZ97Lv6fB9QVTOSs5IyL/w="
     }
   }
 }
