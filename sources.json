@@ -1,42 +1,42 @@
 {
   "stable": {
     "x86_64-linux": {
-      "version": "0.4.31-1",
-      "hash": "sha256-Dov7eO1sDRkP/rhXQR0Jr4Bm8ofZHP8EN8hrdBqUbvs="
+      "version": "0.4.32-3",
+      "hash": "sha256-ljcWLzNsWe2NJCwe7ka80iaVucglQMTU7v056bF+BKU="
     },
     "aarch64-linux": {
-      "version": "0.4.31-1",
-      "hash": "sha256-NNUOIYQxnMUL7tgU12kIouk2AEg8ptKEYU7nNHMfaGQ="
+      "version": "0.4.32-3",
+      "hash": "sha256-eHi/uFd7BV+51Lg0Q/CY+AZebHVATpNps7hY7B3dEC8="
     }
   },
   "beta": {
     "x86_64-linux": {
-      "version": "0.4.31-1",
-      "hash": "sha256-Dov7eO1sDRkP/rhXQR0Jr4Bm8ofZHP8EN8hrdBqUbvs="
+      "version": "0.4.32-3",
+      "hash": "sha256-ljcWLzNsWe2NJCwe7ka80iaVucglQMTU7v056bF+BKU="
     },
     "aarch64-linux": {
-      "version": "0.4.31-1",
-      "hash": "sha256-NNUOIYQxnMUL7tgU12kIouk2AEg8ptKEYU7nNHMfaGQ="
+      "version": "0.4.32-3",
+      "hash": "sha256-eHi/uFd7BV+51Lg0Q/CY+AZebHVATpNps7hY7B3dEC8="
     }
   },
   "bionic": {
     "x86_64-linux": {
-      "version": "1.2.6-2",
-      "hash": "sha256-D5iUVftwZMm8zLXuOYo6/0pffkJHPksRMdTILcFMwfQ="
+      "version": "1.2.7-12",
+      "hash": "sha256-hov6ND+GfYoX5VwB+jQPxm7Oj2X9x/3srma+PU9MTpY="
     },
     "aarch64-linux": {
-      "version": "1.2.6-2",
-      "hash": "sha256-JNk2HDAh2+Ot1AA74hyJ2veTjh0y9OQildZH/2A1m7o="
+      "version": "1.2.7-12",
+      "hash": "sha256-EMypv1+vtIU1ttSqBpzU+gSRWyB8tn6KgSZ8lOiFNGo="
     }
   },
   "server": {
     "x86_64-linux": {
-      "version": "0.1.5-1",
-      "hash": "sha256-tPDx3VhQuih81+67rh36Wa0nCoUi5W/iGlBysCM1JvA="
+      "version": "0.1.6-1",
+      "hash": "sha256-mpJMjJdxm9dMlHcG96kEc1d/GTZApaEMZJ8midlwpOE="
     },
     "aarch64-linux": {
-      "version": "0.1.5-1",
-      "hash": "sha256-1KVOqhZLqQYJ5Rk1zDwy/hZ97Lv6fB9QVTOSs5IyL/w="
+      "version": "0.1.6-1",
+      "hash": "sha256-UgMDIEi6wLG0+k0KTkU+W9xytNr/Wne3eqAojRFWpAg="
     }
   }
 }
