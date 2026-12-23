@@ -21,12 +21,12 @@
   },
   "bionic": {
     "x86_64-linux": {
-      "version": "1.2.7-12",
-      "hash": "sha256-hov6ND+GfYoX5VwB+jQPxm7Oj2X9x/3srma+PU9MTpY="
+      "version": "1.2.8-1",
+      "hash": "sha256-Luxndr3h1jyN4g6ZjHLo9Gco8Q6Q2T/tF+Moytmhn9Q="
     },
     "aarch64-linux": {
-      "version": "1.2.7-12",
-      "hash": "sha256-EMypv1+vtIU1ttSqBpzU+gSRWyB8tn6KgSZ8lOiFNGo="
+      "version": "1.2.8-1",
+      "hash": "sha256-e9nWGh0RqphgTohd/sdekJWq9EnAiYVgXdQ99EMn128="
     }
   },
   "server": {
