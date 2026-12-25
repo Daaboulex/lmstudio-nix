@@ -3,8 +3,6 @@
   "upstream": {
     "type": "custom"
   },
-  "packageFile": "desktop.nix",
-  "versionFile": "sources.json",
   "description": "LM Studio packaged for NixOS - desktop GUI and headless server/CLI for local LLM inference with GPU injection",
   "topics": [
     "nix",

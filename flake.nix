@@ -102,7 +102,11 @@
             module = ./nixos-module.nix;
             config = {
               nixpkgs.config.allowUnfree = true;
-              services.lmstudio.enable = true;
+              services.lmstudio = {
+                enable = true;
+                host = "0.0.0.0";
+                openFirewall = true;
+              };
             };
           };
           checks.module-eval-hm = inputs.std.lib.homeModuleCheck {
@@ -113,7 +117,10 @@
             config.programs.lmstudio = {
               enable = true;
               bionic.enable = true;
-              server.enable = true;
+              server = {
+                enable = true;
+                autostart = true;
+              };
             };
           };
         };
