@@ -1,5 +1,2 @@
-{ callPackage, rocm6 }:
-callPackage ./desktop.nix {
-  channel = "stable";
-  inherit rocm6;
-}
+{ callPackage }:
+callPackage ./desktop.nix { channel = "stable"; }

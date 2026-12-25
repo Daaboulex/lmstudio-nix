@@ -108,12 +108,11 @@ normal and not a packaging issue.
 
 ## Known limits
 
-- The arm64 packages carry no ROCm libraries.
 - The server is upstream's generic `full` bundle. The `full+cuda12` variant
   upstream's installer picks on newer NVIDIA drivers is not packaged.
-- The Vulkan engine hides the integrated GPU when a discrete GPU is present,
-  and it shows "No live GPU info available" for AMD. Prefer the ROCm engine to
-  use an AMD integrated GPU.
+- The Vulkan engine leaves an integrated GPU off next to a discrete one until
+  you switch it on in the app, and it shows "No live GPU info available" for
+  AMD.
 - The Home Manager module sets `home` only when no LM Studio home exists yet.
   A legacy home gets a warning naming the directory to move.
 - Run `lms server start` by hand only when `llmster` or the app is already up.

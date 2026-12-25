@@ -21,10 +21,11 @@ libraries LM Studio's bundled ROCm runtime dlopens (`numactl`, `libdrm`,
 the llama.cpp engines LM Studio downloads later find the FHS layout they were
 built for.
 
-On x86-64 the desktop and Bionic packages also put ROCm 6 libraries on the
-library path and set `HSA_ENABLE_SDMA=0`. Those libraries come from a second
-nixpkgs input, `nixpkgs-rocm6`, which is dropped once LM Studio ships a ROCm 7
-engine. The x86-64 server environment also carries `libxcrypt-legacy`.
+No ROCm library is on the library path. The ROCm engine brings its own ROCm,
+and a second one in front of it takes the place of the libraries both have
+under one name, `libhsa-runtime64.so.1` first of all.
+
+The x86-64 server environment also carries `libxcrypt-legacy`.
 
 Bionic is the agent desktop app on the same runtime, and it is packaged the
 same way. The `lmstudio` and `lmstudio-beta` packages install the `lms` their

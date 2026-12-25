@@ -3,9 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # Drop nixpkgs-rocm6 once LM Studio ships a ROCm 7 engine.
-    nixpkgs-rocm6.url = "github:NixOS/nixpkgs/nixos-25.11";
-
     flake-parts.url = "github:hercules-ci/flake-parts";
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
@@ -40,17 +37,12 @@
         }
       ];
 
-      flake.overlays.default =
-        final: _prev:
-        let
-          rocm6 = import inputs.nixpkgs-rocm6 { localSystem.system = final.stdenv.hostPlatform.system; };
-        in
-        {
-          lmstudio = final.callPackage ./stable.nix { inherit rocm6; };
-          lmstudio-beta = final.callPackage ./beta.nix { inherit rocm6; };
-          lmstudio-bionic = final.callPackage ./bionic.nix { inherit rocm6; };
-          lmstudio-server = final.callPackage ./server.nix { };
-        };
+      flake.overlays.default = final: _prev: {
+        lmstudio = final.callPackage ./stable.nix { };
+        lmstudio-beta = final.callPackage ./beta.nix { };
+        lmstudio-bionic = final.callPackage ./bionic.nix { };
+        lmstudio-server = final.callPackage ./server.nix { };
+      };
       flake.nixosModules.default = import ./nixos-module.nix;
       flake.homeModules.default = import ./hm-module.nix;
 
@@ -61,7 +53,6 @@
             inherit system;
             config.allowUnfree = true;
           };
-          rocm6 = import inputs.nixpkgs-rocm6 { inherit system; };
           opensItsWindow =
             app:
             inputs.std.lib.guiStartsBare {
@@ -72,9 +63,9 @@
             };
         in
         {
-          packages.stable = pkgs.callPackage ./stable.nix { inherit rocm6; };
-          packages.beta = pkgs.callPackage ./beta.nix { inherit rocm6; };
-          packages.bionic = pkgs.callPackage ./bionic.nix { inherit rocm6; };
+          packages.stable = pkgs.callPackage ./stable.nix { };
+          packages.beta = pkgs.callPackage ./beta.nix { };
+          packages.bionic = pkgs.callPackage ./bionic.nix { };
           packages.lmstudio = self'.packages.stable;
           packages.lmstudio-beta = self'.packages.beta;
           packages.lmstudio-bionic = self'.packages.bionic;

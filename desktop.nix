@@ -8,7 +8,6 @@
   runCommand,
   graphicsmagick,
   addDriverRunpath,
-  rocm6,
   channel,
 }:
 
@@ -56,26 +55,12 @@ let
         bash -e "$(type -P appimage-exec.sh)" -x "$out" ${src}
       '';
 
-  rocm6Libs = lib.optionals stdenv.hostPlatform.isx86_64 [
-    rocm6.rocmPackages.clr
-    rocm6.rocmPackages.rocm-runtime
-    rocm6.rocmPackages.rocblas
-    rocm6.rocmPackages.hipblas
-    rocm6.rocmPackages.rocm-smi
+  wrapperArgs = [
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    (lib.makeLibraryPath [ addDriverRunpath.driverLink ])
   ];
-
-  wrapperArgs =
-    lib.optionals stdenv.hostPlatform.isx86_64 [
-      "--set"
-      "HSA_ENABLE_SDMA"
-      "0"
-    ]
-    ++ [
-      "--prefix"
-      "LD_LIBRARY_PATH"
-      ":"
-      (lib.makeLibraryPath ([ addDriverRunpath.driverLink ] ++ rocm6Libs))
-    ];
 
   runtimePkgs = pkgs: [
     pkgs.ocl-icd

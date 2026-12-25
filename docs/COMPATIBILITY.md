@@ -13,7 +13,6 @@ independently. The package for a system reads its own pin.
 | Desktop artifact | `LM-Studio-<version>-x64.AppImage` | `LM-Studio-<version>-arm64.AppImage` |
 | Bionic artifact | `Bionic-<version>-x64.AppImage` | `Bionic-<version>-arm64.AppImage` |
 | Server artifact | `<version>-linux-x64.full.tar.gz` | `<version>-linux-arm64.full.tar.gz` |
-| ROCm 6 libraries injected into the desktop and Bionic packages | yes | no |
 
 The x86-64 server bundle is upstream's generic `full` variant. Upstream's
 installer script picks a `full+cuda12` variant instead on hosts whose NVIDIA
@@ -34,22 +33,11 @@ automatically.
 
 ### AMD GPUs (ROCm, x86-64 only)
 
-ROCm 6 runtime libraries are bundled in the x86-64 desktop package. After
-launching LM Studio:
+The ROCm engine brings its own ROCm libraries. After launching LM Studio:
 
 1. Go to Settings > Runtime
 2. Download the ROCm llama.cpp engine
 3. Select it as the active GGUF runtime
-
-For full ROCm support, also add the ROCm ICD to your NixOS configuration:
-
-```nix
-hardware.graphics.extraPackages = with pkgs; [
-  rocmPackages.clr.icd
-];
-```
-
-The arm64 packages carry no ROCm libraries.
 
 ### NVIDIA GPUs (CUDA)
 
@@ -80,9 +68,9 @@ dlopens (`numactl`, `libdrm`, `elfutils`, `zlib`, `zstd`), so the ROCm engine
 loads and enumerates AMD GPUs, including integrated Radeon graphics, with their
 VRAM.
 
-The Vulkan engine hides the integrated GPU when a discrete GPU is present. This
-is an upstream ggml-vulkan behavior. Prefer the ROCm engine to use an AMD
-integrated GPU. Or, for Vulkan, force one device per launch:
+With the Vulkan engine, LM Studio lists an integrated GPU next to a discrete one
+and leaves it off until you switch it on in the app. To force one device for a
+launch:
 
 ```bash
 MESA_VK_DEVICE_SELECT=<vendor:device>! lmstudio
