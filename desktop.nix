@@ -121,13 +121,13 @@ appimageTools.wrapAppImage {
       fi
     done
 
-    # The desktop file's basename must equal the Electron Wayland app_id, the Name= field, for KWin and GNOME to find the window icon.
-    appName=$(sed -n 's/^Name=//p' "''${desktopFiles[0]}")
-    if [ "$(printf '%s' "$appName" | wc -l)" -ne 0 ] || ! [[ "$appName" =~ ^[A-Za-z0-9._-]+$ ]]; then
-      echo "${pname}: expected exactly one Name= line naming a plain app_id in ''${desktopFiles[0]}, got: ''${appName:-none}" >&2
+    # why: KWin and GNOME take the window's icon from the desktop file named after its Wayland app_id, which upstream writes in StartupWMClass
+    appId=$(sed -n 's/^StartupWMClass=//p' "''${desktopFiles[0]}")
+    if [ "$(printf '%s' "$appId" | wc -l)" -ne 0 ] || ! [[ "$appId" =~ ^[A-Za-z0-9._-]+$ ]]; then
+      echo "${pname}: expected exactly one StartupWMClass= line naming a plain app_id in ''${desktopFiles[0]}, got: ''${appId:-none}" >&2
       exit 1
     fi
-    desktop=$out/share/applications/$appName.desktop
+    desktop=$out/share/applications/$appId.desktop
     install -Dm444 "''${desktopFiles[0]}" "$desktop"
 
     sed -i 's|^Exec=.*|Exec=${pname}|' "$desktop"

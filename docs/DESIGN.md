@@ -34,9 +34,9 @@ AppImage carries next to the app. The Bionic package installs no `lms`.
 
 Each desktop package installs the `.desktop` file and the icon it finds in the
 AppImage, the icon resized to six sizes. The desktop file is named after its
-own `Name=` field, because that is the Wayland app_id KWin and GNOME use to
-find the window icon. A build fails when the AppImage holds no desktop file, no
-icon, or desktop files that differ.
+own `StartupWMClass=` field, because that is the Wayland app_id KWin and GNOME
+use to find the window icon. A build fails when the AppImage holds no desktop
+file, no icon, or desktop files that differ.
 
 The launcher adds the Wayland flags only when both `NIXOS_OZONE_WL` and
 `WAYLAND_DISPLAY` are set.
