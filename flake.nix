@@ -53,14 +53,7 @@
             inherit system;
             config.allowUnfree = true;
           };
-          opensItsWindow =
-            app:
-            inputs.std.lib.guiStartsBare {
-              inherit pkgs app;
-              # why: Electron takes Wayland or X11 from the session type, which a login sets
-              program = "env XDG_SESSION_TYPE=wayland ${pkgs.lib.getExe app}";
-              seconds = 60;
-            };
+          opensItsWindow = app: inputs.std.lib.guiStartsBare { inherit pkgs app; };
         in
         {
           packages.stable = pkgs.callPackage ./stable.nix { };
