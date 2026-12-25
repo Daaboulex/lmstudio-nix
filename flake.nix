@@ -90,6 +90,50 @@
           checks.gui-starts-bare = opensItsWindow self'.packages.lmstudio;
           checks.gui-starts-bare-beta = opensItsWindow self'.packages.lmstudio-beta;
           checks.gui-starts-bare-bionic = opensItsWindow self'.packages.lmstudio-bionic;
+          std.vm.server = {
+            inherit pkgs;
+            nodes.machine = {
+              imports = [ ./nixos-module.nix ];
+              services.lmstudio = {
+                enable = true;
+                package = self'.packages.lmstudio-server;
+              };
+              virtualisation = {
+                cores = 2;
+                memorySize = 4096;
+                diskSize = 8192;
+              };
+            };
+            testScript = ''
+              import json
+
+
+              def models():
+                  machine.wait_for_unit("lmstudio.service", timeout=300)
+                  return json.loads(
+                      machine.wait_until_succeeds("curl --fail --silent http://127.0.0.1:1234/v1/models", timeout=300)
+                  )
+
+
+              with subtest("the API answers on the module's port"):
+                  assert models() == {"data": [], "object": "list"}
+
+              with subtest("no other machine can reach it"):
+                  listens = machine.succeed("ss --no-header --listening --tcp --numeric 'sport = :1234'")
+                  assert [line.split()[3] for line in listens.splitlines()] == ["127.0.0.1:1234"], listens
+
+              with subtest("it answers again after the machine restarts"):
+                  machine.shutdown()
+                  machine.start()
+                  assert models() == {"data": [], "object": "list"}
+
+              with subtest("nothing is left when the service stops"):
+                  machine.succeed("systemctl stop lmstudio.service")
+                  machine.fail("systemctl is-failed lmstudio.service")
+                  machine.fail("pgrep -u lmstudio")
+            '';
+          };
+
           checks.module-eval-nixos = inputs.std.lib.nixosModuleCheck {
             inherit (inputs) nixpkgs;
             inherit system;

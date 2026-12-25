@@ -29,6 +29,11 @@ Manager module with the app, Bionic and the user daemon switched on.
 fails when its window does not open, `gui-starts-bare-beta` and
 `gui-starts-bare-bionic` do the same for the other two.
 
+`vm-server`, on x86_64, boots a virtual machine with the NixOS module. The API
+has to answer on its port, only on the loopback, and again after the machine
+restarts, and no process may be left once the service stops. It loads no model.
+On aarch64 start it by name on a machine with KVM: `nix build -L .#vm.server`.
+
 The flake imports the base module of the packaging standard
 (`inputs.std.flakeModules.base`), which supplies the dev shell, the formatter
 and the git hooks, and adds a check that builds each package.
