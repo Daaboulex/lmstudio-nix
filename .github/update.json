@@ -3,6 +3,11 @@
   "upstream": {
     "type": "custom"
   },
+  "alsoInNixpkgs": {
+    "lmstudio": "The beta channel and the headless server too, with modules for both, and a check that opens the window of each app.",
+    "lmstudio-bionic": "Updated together with the other LM Studio packages and declared through the same Home Manager module.",
+    "bionic": "Another program: this one is LM Studio Bionic, nixpkgs' bionic is Android's C library."
+  },
   "description": "LM Studio packaged for NixOS - desktop GUI and headless server/CLI for local LLM inference with GPU injection",
   "topics": [
     "nix",
