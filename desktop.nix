@@ -95,8 +95,10 @@ let
     runScript = lmsPristine;
   };
 in
-appimageTools.wrapType2 {
-  inherit pname version src;
+appimageTools.wrapAppImage {
+  inherit pname version;
+  src = appimageContents;
+  passthru = { inherit src; };
 
   nativeBuildInputs = [
     graphicsmagick
