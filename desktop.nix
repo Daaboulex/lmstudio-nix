@@ -5,6 +5,7 @@
   buildFHSEnv,
   fetchurl,
   makeWrapper,
+  runCommand,
   graphicsmagick,
   addDriverRunpath,
   rocm6,
@@ -48,7 +49,12 @@ let
     inherit (source) hash;
   };
 
-  appimageContents = appimageTools.extract { inherit pname version src; };
+  # why: appimageTools.extract reports success when unsquashfs fails half way
+  appimageContents =
+    runCommand "${pname}-${version}-extracted" { nativeBuildInputs = [ appimageTools.appimage-exec ]; }
+      ''
+        bash -e "$(type -P appimage-exec.sh)" -x "$out" ${src}
+      '';
 
   rocm6Libs = lib.optionals stdenv.hostPlatform.isx86_64 [
     rocm6.rocmPackages.clr
