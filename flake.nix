@@ -62,6 +62,14 @@
             config.allowUnfree = true;
           };
           rocm6 = import inputs.nixpkgs-rocm6 { inherit system; };
+          opensItsWindow =
+            app:
+            inputs.std.lib.guiStartsBare {
+              inherit pkgs app;
+              # why: Electron takes Wayland or X11 from the session type, which a login sets
+              program = "env XDG_SESSION_TYPE=wayland ${pkgs.lib.getExe app}";
+              seconds = 60;
+            };
         in
         {
           packages.stable = pkgs.callPackage ./stable.nix { inherit rocm6; };
@@ -95,6 +103,9 @@
           };
           apps.default = self'.apps.lmstudio;
 
+          checks.gui-starts-bare = opensItsWindow self'.packages.lmstudio;
+          checks.gui-starts-bare-beta = opensItsWindow self'.packages.lmstudio-beta;
+          checks.gui-starts-bare-bionic = opensItsWindow self'.packages.lmstudio-bionic;
           checks.module-eval-nixos = inputs.std.lib.nixosModuleCheck {
             inherit (inputs) nixpkgs;
             inherit system;

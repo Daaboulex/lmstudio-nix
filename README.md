@@ -7,8 +7,8 @@ x86-64 and arm64 Linux.
 
 Every package builds on `x86_64-linux` and `aarch64-linux`, and CI builds both
 on native runners. The automated checks stop at building the packages,
-evaluating the two modules and starting the server binaries. No check loads a
-model or uses a GPU.
+evaluating the two modules, opening the window of each desktop app and starting
+the server binaries. No check loads a model or uses a GPU.
 
 ## What you get
 

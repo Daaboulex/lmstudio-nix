@@ -22,9 +22,12 @@ built with unfree allowed.
 
 ## Checks
 
-The flake declares two checks of its own. `module-eval-nixos` evaluates the
-NixOS module with `services.lmstudio.enable`. `module-eval-hm` evaluates the
-Home Manager module with the app, Bionic and the user daemon switched on.
+The flake declares checks of its own. `module-eval-nixos` evaluates the NixOS
+module with `services.lmstudio.enable`. `module-eval-hm` evaluates the Home
+Manager module with the app, Bionic and the user daemon switched on.
+`gui-starts-bare` starts the stable app in a session without a desktop and
+fails when its window does not open, `gui-starts-bare-beta` and
+`gui-starts-bare-bionic` do the same for the other two.
 
 The flake imports the base module of the packaging standard
 (`inputs.std.flakeModules.base`), which supplies the dev shell, the formatter
