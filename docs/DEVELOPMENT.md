@@ -27,7 +27,11 @@ module with `services.lmstudio.enable`. `module-eval-hm` evaluates the Home
 Manager module with the app, Bionic and the user daemon switched on.
 `gui-starts-bare` starts the stable app in a session without a desktop and
 fails when its window does not open, `gui-starts-bare-beta` and
-`gui-starts-bare-bionic` do the same for the other two.
+`gui-starts-bare-bionic` do the same for the other two. Each also fails when
+the app looks for a command or a library that is nowhere, unless `absent` in
+[flake.nix](../flake.nix) names it with a reason.
+`server-finds-what-it-asks-for` holds the server to the same while it surveys
+the hardware: without `lspci` or `nvidia-smi` it says "no GPU" and goes on.
 
 `vm-server`, on x86_64, boots a virtual machine with the NixOS module. The API
 has to answer on its port, only on the loopback, and again after the machine

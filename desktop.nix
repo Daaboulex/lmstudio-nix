@@ -109,7 +109,7 @@ appimageTools.wrapAppImage {
       echo "${pname}: expected exactly one Exec=AppRun line to point at the wrapper in $desktop" >&2
       exit 1
     fi
-    sed -i -e 's|^Exec=AppRun|Exec=${pname}|' -e '/^category=/d' "$desktop"
+    sed -i 's|^Exec=AppRun|Exec=${pname}|' "$desktop"
 
     iconName=$(sed -n 's/^Icon=//p' "$desktop")
     if [ "$(printf '%s' "$iconName" | wc -l)" -ne 0 ] || [ -z "$iconName" ]; then

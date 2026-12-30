@@ -53,7 +53,19 @@
             inherit system;
             config.allowUnfree = true;
           };
-          opensItsWindow = app: inputs.std.lib.guiStartsBare { inherit pkgs app; };
+          leftToTheSystem = {
+            "libcuda.so.1" = "it comes with the NVIDIA driver";
+            nvidia-smi = "it comes with the NVIDIA driver";
+            sharp = "libvips looks for a program of its caller's name to guess its own folder, and works without";
+          };
+          opensItsWindow =
+            app:
+            inputs.std.lib.guiStartsBare {
+              inherit pkgs app;
+              absent = leftToTheSystem // {
+                xprop = "xdg-utils asks an X11 desktop for its name with it, and has other ways";
+              };
+            };
         in
         {
           packages.stable = pkgs.callPackage ./stable.nix { };
@@ -90,6 +102,26 @@
           checks.gui-starts-bare = opensItsWindow self'.packages.lmstudio;
           checks.gui-starts-bare-beta = opensItsWindow self'.packages.lmstudio-beta;
           checks.gui-starts-bare-bionic = opensItsWindow self'.packages.lmstudio-bionic;
+          checks.server-finds-what-it-asks-for = inputs.std.lib.runtimeLookups {
+            inherit pkgs;
+            name = "server-finds-what-it-asks-for";
+            absent = leftToTheSystem;
+            script = ''
+              traced ${self'.packages.lmstudio-server}/bin/llmster >daemon.log 2>&1 &
+              for _ in $(seq 120); do
+                if grep -q "through  'gpu shell'" daemon.log; then break; fi
+                sleep 1
+              done
+              # why: the first start copies the engines into the home, and a stop in between leaves one looked for and not yet there
+              unpacked=
+              until [ "$unpacked" = "$(du -s "$HOME")" ]; do
+                unpacked=$(du -s "$HOME")
+                sleep 5
+              done
+              grep "Hardware survey" daemon.log || { cat daemon.log; exit 1; }
+              kill %1
+            '';
+          };
           std.vm.server = {
             inherit pkgs;
             nodes.machine = {
