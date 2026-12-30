@@ -138,12 +138,15 @@
             };
             testScript = ''
               import json
+              from datetime import timedelta
+
+              PATIENCE = timedelta(minutes=5)
 
 
               def models():
-                  machine.wait_for_unit("lmstudio.service", timeout=300)
+                  machine.wait_for_unit("lmstudio.service", timeout=PATIENCE)
                   return json.loads(
-                      machine.wait_until_succeeds("curl --fail --silent http://127.0.0.1:1234/v1/models", timeout=300)
+                      machine.wait_until_succeeds("curl --fail --silent http://127.0.0.1:1234/v1/models", timeout=PATIENCE)
                   )
 
 
