@@ -16,7 +16,18 @@ independently. The package for a system reads its own pin.
 
 The x86-64 server bundle is upstream's generic `full` variant. Upstream's
 installer script picks a `full+cuda12` variant instead on hosts whose NVIDIA
-driver is 550.54.14 or newer. That variant is not packaged here.
+driver is 550.54.14 or newer. That variant is not packaged here: it differs in
+the engine it ships, and `lms runtime get llama.cpp-linux-x86_64-nvidia-cuda12-avx2`
+fetches that engine into the generic one.
+
+## GPU drivers on other distributions
+
+The packages take the GPU driver from `/run/opengl-driver`, which NixOS
+provides. On another distribution that path does not exist, and no engine finds
+a GPU until it does. Home Manager creates it with
+`targets.genericLinux.gpu.enable = true;` and one command it prints for you to
+run as root. For NVIDIA, also set `targets.genericLinux.gpu.nvidia.enable`, and
+its `version` and `sha256` to the driver the distribution runs.
 
 ## GPU acceleration
 

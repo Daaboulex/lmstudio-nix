@@ -54,18 +54,7 @@ let
 
   env = buildFHSEnv {
     name = "lmstudio-server-env";
-    targetPkgs =
-      pkgs:
-      lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [ pkgs.libxcrypt-legacy ]
-      ++ [
-        pkgs.ocl-icd
-        pkgs.vulkan-loader
-        pkgs.numactl
-        pkgs.libdrm
-        pkgs.elfutils
-        pkgs.zlib
-        pkgs.zstd
-      ];
+    targetPkgs = import ./runtime.nix;
     runScript = writeShellScript "lmstudio-server-run" ''exec "$@"'';
   };
 in

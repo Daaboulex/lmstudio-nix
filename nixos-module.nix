@@ -77,6 +77,8 @@ in
 
       environment.HOME = cfg.dataDir;
 
+      path = lib.optional config.hardware.nvidia.enabled (lib.getBin config.hardware.nvidia.package);
+
       serviceConfig =
         import ./service.nix {
           inherit lib;

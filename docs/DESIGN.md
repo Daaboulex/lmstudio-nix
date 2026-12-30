@@ -15,17 +15,25 @@ byte for byte against the tarball. Every entry point (`lmstudio`,
 `lmstudio-bionic`, `lms`, `llmster`) runs inside an FHS environment whose own
 loader starts the pristine binary.
 
-The environment carries Vulkan (`vulkan-loader`), OpenCL (`ocl-icd`) and the
-libraries LM Studio's bundled ROCm runtime dlopens (`numactl`, `libdrm`,
-`elfutils`, `zlib`, `zstd`). The host's GPU driver is on the library path. So
-the llama.cpp engines LM Studio downloads later find the FHS layout they were
-built for.
+Every environment carries the same list, [`runtime.nix`](../runtime.nix):
+
+| Part | What asks for it |
+|---|---|
+| `lspci` (`pciutils`) and `which` | The general GPU survey runs `which lspci`, then `lspci`. Without them it reports no GPU and no error. |
+| `ps` (`procps`) | The memory and CPU readings of the running engine. After one failed call the app stops asking. |
+| `vulkan-loader`, `ocl-icd` | The Vulkan and OpenCL engines |
+| `numactl`, `libdrm`, `elfutils`, `zlib`, `zstd` | LM Studio's bundled ROCm runtime opens them by name |
+| `libxcrypt-legacy`, x86-64 only | The Python that the bundle ships |
+| `libva`, the desktop apps only | The browser engine, to decode video on the GPU |
+
+The host's GPU driver is on the library path, so the llama.cpp engines LM
+Studio downloads later find the FHS layout they were built for. The NixOS
+module gives the daemon `nvidia-smi` on a machine with the NVIDIA driver,
+because a system service does not see the commands of the system profile.
 
 No ROCm library is on the library path. The ROCm engine brings its own ROCm,
 and a second one in front of it takes the place of the libraries both have
 under one name, `libhsa-runtime64.so.1` first of all.
-
-The x86-64 server environment also carries `libxcrypt-legacy`.
 
 Bionic is the agent desktop app on the same runtime, and it is packaged the
 same way. The `lmstudio` and `lmstudio-beta` packages install the `lms` their
@@ -36,8 +44,9 @@ AppImage carries next to the app. The Bionic package installs no `lms`.
 Each desktop package installs the `.desktop` file and the icon it finds in the
 AppImage, the icon resized to six sizes. The desktop file is named after its
 own `StartupWMClass=` field, because that is the Wayland app_id KWin and GNOME
-use to find the window icon. A build fails when the AppImage holds no desktop
-file, no icon, or desktop files that differ.
+use to find the window icon. Its `Exec` line keeps upstream's `%U`, so a
+`lmstudio://` link opens in the app. A build fails when the AppImage holds no
+desktop file, no icon, or desktop files that differ.
 
 The launcher adds the Wayland flags only when both `NIXOS_OZONE_WL` and
 `WAYLAND_DISPLAY` are set.

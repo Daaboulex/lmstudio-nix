@@ -106,10 +106,24 @@ AMD on x86-64, or Vulkan as the cross-vendor fallback on x86-64. The "Update"
 and "Download" buttons there are the app managing its own engines, which is
 normal and not a packaging issue.
 
+On a machine without the app, `lms` does the same. The first command lists the
+engines for your system, the second fetches one of them:
+
+```bash
+lms runtime get --list
+lms runtime get llama.cpp-linux-x86_64-nvidia-cuda12-avx2
+lms runtime survey
+```
+
+The last command shows the GPUs the selected engine sees. On a distribution
+other than NixOS, first set up the driver path as
+[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) says.
+
 ## Known limits
 
-- The server is upstream's generic `full` bundle. The `full+cuda12` variant
-  upstream's installer picks on newer NVIDIA drivers is not packaged.
+- The server is upstream's generic `full` bundle, which ships the CUDA 11 and
+  the Vulkan engine on x86-64. Fetch another engine once with
+  `lms runtime get`, as shown under GPU.
 - The Vulkan engine leaves an integrated GPU off next to a discrete one until
   you switch it on in the app, and it shows "No live GPU info available" for
   AMD.

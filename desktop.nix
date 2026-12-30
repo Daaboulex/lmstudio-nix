@@ -62,21 +62,11 @@ let
     (lib.makeLibraryPath [ addDriverRunpath.driverLink ])
   ];
 
-  runtimePkgs = pkgs: [
-    pkgs.ocl-icd
-    pkgs.vulkan-loader
-    pkgs.numactl
-    pkgs.libdrm
-    pkgs.elfutils
-    pkgs.zlib
-    pkgs.zstd
-  ];
-
   lmsPristine = "${appimageContents}/${app.lms}";
 
   lms = buildFHSEnv {
     name = "lms";
-    targetPkgs = runtimePkgs;
+    targetPkgs = import ./runtime.nix;
     runScript = lmsPristine;
   };
 in
@@ -90,7 +80,7 @@ appimageTools.wrapAppImage {
     makeWrapper
   ];
 
-  extraPkgs = runtimePkgs;
+  extraPkgs = pkgs: import ./runtime.nix pkgs ++ [ pkgs.libva ];
 
   extraInstallCommands = ''
     mapfile -t desktopFiles < <(find ${appimageContents} -maxdepth 1 -type f -name '*.desktop')
@@ -115,11 +105,11 @@ appimageTools.wrapAppImage {
     desktop=$out/share/applications/$appId.desktop
     install -Dm444 "''${desktopFiles[0]}" "$desktop"
 
-    sed -i 's|^Exec=.*|Exec=${pname}|' "$desktop"
-    if ! grep -qx 'Exec=${pname}' "$desktop"; then
-      echo "${pname}: $desktop carries no Exec line to point at the wrapper" >&2
+    if [ "$(grep -c '^Exec=AppRun\b' "$desktop")" -ne 1 ]; then
+      echo "${pname}: expected exactly one Exec=AppRun line to point at the wrapper in $desktop" >&2
       exit 1
     fi
+    sed -i 's|^Exec=AppRun|Exec=${pname}|' "$desktop"
 
     iconName=$(sed -n 's/^Icon=//p' "$desktop")
     if [ "$(printf '%s' "$iconName" | wc -l)" -ne 0 ] || [ -z "$iconName" ]; then
